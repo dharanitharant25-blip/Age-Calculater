@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Age Calculater</title>
+    <style>
+        .box
+        {
+            width: 300px;
+            height: 300px;
+            background-color: aqua;
+            text-align: center;
+            padding: 50px;
+            border-radius: 8px;
+            margin: 100px auto;
+        }
+        label,input,button,h2{
+            margin-top: 20px;
+        }
+        button
+        {
+            background-color: burlywood;
+            border-radius: 5px;
+            padding: 8px;
+            width: 200px;
+        }
+        input{
+            width: 300px;
+            height: 30px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 class="title">Age Calculater</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <label >Date of Birth</label><br>
+            <input type="date" name="dob" required><br>
+            <button>Calculate</button>
+        </form>
+        {% if age != None %}
+            <h2>your age :{{age}}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
